@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadenx Music - Modular Music Ecosystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/src/theme.css">
+</head>
+<body class="selection:bg-academy selection:text-white">
+
+    <!-- CRT Effects -->
+    <div class="scanline-overlay"></div>
+    <div class="scanline-beam"></div>
+
+    <!-- Booting Screen -->
+    <div id="boot-screen" class="fixed inset-0 z-[1000] bg-slate-950 flex flex-col items-center justify-center p-6 hidden overflow-hidden">
+        <!-- Abstract Background -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100vw] h-[100vw] bg-blue-600/10 rounded-full blur-[150px] animate-pulse"></div>
+            <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-blue-900/20 to-transparent"></div>
+            
+            <!-- Grid Background -->
+            <div class="absolute inset-0 opacity-20" 
+                 style="background-image: radial-gradient(#3b82f6 0.5px, transparent 0.5px); background-size: 30px 30px;">
+            </div>
+        </div>
+        
+        <div class="relative z-10 w-full max-w-lg space-y-16 text-center">
+            <!-- Branding -->
+            <div class="space-y-6">
+                <div class="flex justify-center">
+                    <div class="relative group">
+                        <!-- Orbit Rings -->
+                        <div class="absolute inset-0 -m-4 border border-blue-500/20 rounded-full animate-[spin_10s_linear_infinite]"></div>
+                        <div class="absolute inset-0 -m-8 border border-blue-500/10 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+                        
+                        <!-- Core Logo -->
+                        <div class="w-24 h-24 md:w-32 md:h-32 bg-slate-900 rounded-[32px] md:rounded-[40px] border border-blue-500/30 shadow-2xl flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-transparent"></div>
+                            <i data-lucide="zap" class="w-12 h-12 md:w-16 md:h-16 text-blue-500 relative z-10 animate-pulse"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h1 class="text-white text-4xl md:text-5xl font-black tracking-tighter uppercase italic">
+                        Cadenx <span class="text-blue-500">Music</span>
+                    </h1>
+                    <div class="flex items-center justify-center space-x-3">
+                        <span class="w-8 h-px bg-blue-500/30"></span>
+                        <p class="text-blue-400 mono text-[8px] md:text-[10px] uppercase tracking-[0.6em] font-medium">Neural Engine V2.4</p>
+                        <span class="w-8 h-px bg-blue-500/30"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Loader: Neural Core -->
+            <div class="relative flex flex-col items-center justify-center space-y-8">
+                <div class="relative w-32 h-32 md:w-48 md:h-48 flex items-center justify-center">
+                    <!-- Rotating Outer Ring -->
+                    <svg class="absolute inset-0 w-full h-full -rotate-90">
+                        <circle cx="50%" cy="50%" r="48%" stroke="currentColor" stroke-width="2" fill="transparent" class="text-blue-500/10" />
+                        <circle id="boot-progress-circle" cx="50%" cy="50%" r="48%" stroke="currentColor" stroke-width="3" fill="transparent" stroke-dasharray="100 100" stroke-dashoffset="100" stroke-linecap="round" class="text-blue-500 transition-all duration-300" />
+                    </svg>
+                    
+                    <!-- Inner Neural Core -->
+                    <div class="relative w-20 h-20 md:w-28 md:h-28 bg-blue-600/10 rounded-full flex items-center justify-center border border-blue-500/20 backdrop-blur-3xl group shadow-[0_0_50px_rgba(59,130,246,0.2)]">
+                        <div class="absolute inset-0 bg-blue-500/20 rounded-full animate-ping opacity-20"></div>
+                        <div class="absolute inset-0 bg-gradient-to-tr from-blue-600/10 to-transparent rounded-full animate-pulse"></div>
+                            <span id="boot-percent" class="text-2xl md:text-3xl font-black text-white italic tracking-tighter">0%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Pulsing Energy Orbits -->
+                    <div class="absolute inset-0 border-2 border-dashed border-blue-500/10 rounded-full animate-[spin_20s_linear_infinite]"></div>
+                    <div class="absolute inset-0 border border-blue-400/5 rounded-full animate-[ping_4s_ease-in-out_infinite]"></div>
+                </div>
+
+                <div class="space-y-2">
+                    <p id="boot-status" class="text-[10px] mono text-blue-400 uppercase tracking-[0.4em] font-bold animate-pulse">Initializing Neural Link</p>
+                    <div class="flex justify-center space-x-1">
+                        <div class="w-1 h-1 bg-blue-500 rounded-full animate-bounce"></div>
+                        <div class="w-1 h-1 bg-blue-500 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+                        <div class="w-1 h-1 bg-blue-500 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+                    </div>
+                </div>
+
+                <div id="boot-log" class="text-[8px] mono text-slate-500 space-y-1 h-20 overflow-hidden opacity-60 max-w-xs mx-auto text-center scroll-smooth pointer-events-none">
+                    <!-- Log entries -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorative Footer -->
+        <div class="absolute bottom-12 left-0 w-full px-12 flex justify-between items-center opacity-30">
+            <div class="text-[8px] mono text-blue-400 uppercase tracking-widest leading-none">
+                <p>Protected By</p>
+                <p class="text-white font-bold">Encrypted Nexus</p>
+            </div>
+            <div class="flex space-x-4">
+                <div class="w-1 h-1 bg-blue-500 rounded-full animate-pulse"></div>
+                <div class="w-1 h-1 bg-blue-500 rounded-full animate-pulse [animation-delay:200ms]"></div>
+                <div class="w-1 h-1 bg-blue-500 rounded-full animate-pulse [animation-delay:400ms]"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Landing Page -->
+    <div id="landing-page" class="min-h-screen flex flex-col items-center justify-center p-6 relative z-50 bg-[var(--landing-bg)]">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[1200px] bg-academy/20 rounded-full blur-[150px]"></div>
+            <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,var(--accent-soft),transparent_50%)]"></div>
+        </div>
+
+        <div class="max-w-6xl w-full py-20 space-y-16 text-center animate-fade-in relative z-10">
+            <!-- Hero Section -->
+            <div class="space-y-10">
+                <div class="inline-flex items-center space-x-3 bg-accent-soft text-academy px-6 py-3 rounded-full text-[10px] mono uppercase tracking-[0.4em] font-bold border border-accent-soft mb-4 animate-float">
+                    <i data-lucide="shield-check" class="w-3 h-3"></i>
+                    <span>Cadenx Music // Secure Environment</span>
+                </div>
+                <h1 class="display text-7xl md:text-[14rem] font-black tracking-tighter leading-[0.85] select-none text-[var(--text)]">
+                    CADENX<br><span class="music-text text-6xl md:text-[10rem]">MUSIC</span>
+                </h1>
+                <p class="text-[var(--text-muted)] text-xl md:text-3xl font-light max-w-3xl mx-auto leading-relaxed opacity-80">
+                    The next-generation modular ecosystem for the modern music creator.
+                </p>
+                <div class="pt-12 flex flex-col md:flex-row items-center justify-center gap-8">
+                    <button onclick="enterMusic()" class="group relative px-20 py-10 bg-academy text-white rounded-3xl font-bold uppercase tracking-[0.4em] text-xs hover:opacity-90 transition-all shadow-xl hover:scale-105 active:scale-95 overflow-hidden">
+                        <span class="relative z-10">Initialize Music</span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                    </button>
+                    <button onclick="document.getElementById('how-to-use-container').scrollIntoView({behavior: 'smooth'})" class="px-12 py-10 bg-academy border border-academy text-white rounded-3xl font-bold uppercase tracking-[0.4em] text-xs hover:opacity-90 transition-all shadow-xl hover:scale-105 active:scale-95">
+                        System Documentation
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats/Micro Info -->
+            <div class="flex flex-wrap justify-center gap-12 md:gap-24 pt-12 border-t border-accent-soft">
+                <div class="text-center space-y-2">
+                    <p class="text-[9px] mono text-[var(--text-muted)] uppercase tracking-widest">Latency</p>
+                    <p class="text-2xl font-bold tracking-tighter text-academy">0.4ms</p>
+                </div>
+                <div class="text-center space-y-2">
+                    <p class="text-[9px] mono text-[var(--text-muted)] uppercase tracking-widest">Uptime</p>
+                    <p class="text-2xl font-bold tracking-tighter text-emerald-600">99.9%</p>
+                </div>
+                <div class="text-center space-y-2">
+                    <p class="text-[9px] mono text-[var(--text-muted)] uppercase tracking-widest">Nodes</p>
+                    <p class="text-2xl font-bold tracking-tighter text-purple-600">1,240</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40 text-academy">
+            <i data-lucide="chevron-down" class="w-6 h-6"></i>
+        </div>
+    </div>
+
+    <!-- How to Use Section (Extended Landing) -->
+    <div id="how-to-use-container" class="bg-[var(--landing-bg)] relative z-50">
+        <div class="max-w-6xl mx-auto px-6 py-32 space-y-32">
+            <div id="how-to-use" class="space-y-24 text-left">
+                <div class="space-y-4 text-center">
+                    <h2 class="display text-5xl md:text-8xl font-black tracking-tighter uppercase text-[var(--text)]">System Architecture</h2>
+                    <p class="text-[var(--text-muted)] text-xl max-w-2xl mx-auto font-light">Engineered for the elite creative workflow.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+                    <div class="space-y-16">
+                        <div class="flex gap-10 group">
+                            <div class="flex-none w-20 h-20 rounded-3xl bg-[var(--accent-bg)] border border-[var(--border)] flex items-center justify-center text-3xl font-black display text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-white transition-all shadow-lg">01</div>
+                            <div class="space-y-3">
+                                <h5 class="text-2xl font-bold uppercase tracking-tight text-[var(--text)]">Initialize Music</h5>
+                                <p class="text-[var(--text-muted)] text-lg leading-relaxed font-light">Click the "Initialize Music" button above or press any key to boot the Music environment. You'll be greeted by the main App Grid.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-10 group">
+                            <div class="flex-none w-20 h-20 rounded-3xl bg-[var(--accent-bg)] border border-[var(--border)] flex items-center justify-center text-3xl font-black display text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-white transition-all shadow-lg">02</div>
+                            <div class="space-y-3">
+                                <h5 class="text-2xl font-bold uppercase tracking-tight text-[var(--text)]">Explore Modules</h5>
+                                <p class="text-[var(--text-muted)] text-lg leading-relaxed font-light">Hover over any app card to see its details. Click a card to launch the module. Each module is designed for a specific part of your workflow.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-10 group">
+                            <div class="flex-none w-20 h-20 rounded-3xl bg-[var(--accent-bg)] border border-[var(--border)] flex items-center justify-center text-3xl font-black display text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-white transition-all shadow-lg">03</div>
+                            <div class="space-y-3">
+                                <h5 class="text-2xl font-bold uppercase tracking-tight text-[var(--text)]">Master the Dock</h5>
+                                <p class="text-[var(--text-muted)] text-lg leading-relaxed font-light">The dynamic Dock at the bottom allows you to switch between apps instantly. Use the Home icon to return to the main dashboard.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-[var(--card)] border border-[var(--border)] rounded-[64px] p-16 glass flex flex-col justify-center space-y-12 relative overflow-hidden group shadow-xl">
+                        <div class="absolute top-0 right-0 p-16 opacity-[0.05] group-hover:opacity-[0.1] transition-opacity text-sky-500">
+                            <i data-lucide="terminal" class="w-64 h-64"></i>
+                        </div>
+                        <div class="space-y-6 relative z-10">
+                            <div class="inline-block px-5 py-2 rounded-full bg-[var(--accent-bg)] text-[var(--accent)] text-[10px] font-bold uppercase tracking-widest border border-[var(--border)]">Pro Tip</div>
+                            <h3 class="display text-4xl font-bold leading-tight tracking-tighter text-[var(--text)]">Keyboard Shortcuts</h3>
+                            <p class="text-[var(--text-muted)] text-lg font-light leading-relaxed">Cadenx Music is built for speed. Use <kbd class="px-3 py-1.5 bg-[var(--accent-bg)] rounded-lg text-[var(--accent)] text-xs border border-[var(--border)] mx-1">ESC</kbd> to close any active app or modal instantly.</p>
+                        </div>
+                        <div class="p-8 bg-[var(--card)]/60 rounded-3xl border border-[var(--border)] space-y-6 relative z-10">
+                            <div class="flex items-center justify-between text-[10px] mono uppercase tracking-widest text-[var(--text-muted)]">
+                                <span>System Status</span>
+                                <span class="text-emerald-600 font-bold">Optimal</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-[var(--accent-bg)] rounded-full overflow-hidden">
+                                <div class="h-full w-full bg-sky-500 animate-pulse shadow-[0_0_15px_rgba(14,165,233,0.3)]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="pt-32 border-t border-accent-soft flex flex-col items-center space-y-10">
+                <button onclick="enterMusic()" class="px-16 py-8 bg-academy text-white rounded-3xl font-bold uppercase tracking-[0.4em] text-xs hover:opacity-90 transition-all shadow-xl hover:scale-105 active:scale-95">
+                    Enter Music Ecosystem
+                </button>
+                <div class="flex flex-col items-center space-y-4">
+                    <p class="text-[10px] mono text-[var(--text-muted)] uppercase tracking-[0.5em]">CADENX MUSIC ECOSYSTEM // EST 2026</p>
+                    <div class="flex space-x-8 text-[8px] mono text-[var(--text-muted)] opacity-50 uppercase tracking-widest">
+                        <span>Encrypted Connection</span>
+                        <span>Global Distribution</span>
+                        <span>Neural Core V2</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Overlay -->
+    <div id="login-overlay" class="fixed inset-0 z-[800] bg-slate-950 hidden flex-col items-center justify-center p-6 overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-blue-600/10 rounded-full blur-[150px] animate-pulse"></div>
+            <div class="absolute inset-0 opacity-10" 
+                 style="background-image: radial-gradient(#3b82f6 0.5px, transparent 0.5px); background-size: 40px 40px;">
+            </div>
+        </div>
+        
+        <div class="max-w-xl w-full space-y-16 text-center relative z-10 animate-scale-in">
+            <div class="space-y-8">
+                <div class="w-24 h-24 bg-slate-900 rounded-[32px] border border-blue-500/30 shadow-2xl flex items-center justify-center mx-auto animate-float relative overflow-hidden">
+                    <div class="absolute inset-0 bg-blue-500/10"></div>
+                    <i data-lucide="shield-check" class="w-10 h-10 text-blue-500 relative z-10"></i>
+                </div>
+                <div class="space-y-4">
+                    <h2 class="text-white text-5xl md:text-7xl font-black tracking-tighter uppercase italic">
+                        Secured <span class="text-blue-500">Access</span>
+                    </h2>
+                    <p class="text-blue-400/60 text-lg font-light max-w-md mx-auto leading-relaxed">Please authenticate to establish a secure link with the Cadenx Neural Core.</p>
+                </div>
+            </div>
+
+            <div class="space-y-8">
+                <button onclick="os.handleLogin()" class="group relative w-full py-8 bg-blue-600 text-white rounded-[32px] font-bold uppercase tracking-[0.4em] text-xs shadow-2xl shadow-blue-900/40 hover:bg-blue-700 transition-all hover:scale-[1.02] active:scale-95 overflow-hidden flex items-center justify-center space-x-6">
+                    <i data-lucide="log-in" class="w-5 h-5"></i>
+                    <span>Initialize Session</span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                </button>
+                <div class="flex items-center justify-center space-x-4 opacity-40">
+                    <div class="h-px w-8 bg-blue-500/50"></div>
+                    <p class="text-[9px] mono text-blue-400 uppercase tracking-widest ">Google OAuth 2.0 Protected</p>
+                    <div class="h-px w-8 bg-blue-500/50"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main OS Container -->
+    <div id="os-root" class="min-h-screen p-6 md:p-12 lg:p-20 flex flex-col relative z-10 hidden bg-[var(--bg)]">
+        
+    <!-- OS Header -->
+    <header id="os-header" class="max-w-7xl mx-auto w-full mb-6 md:mb-20 animate-fade-in">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 md:gap-10">
+            <div class="space-y-2 md:space-y-6">
+                <h1 class="display text-4xl sm:text-7xl md:text-9xl font-black tracking-tighter leading-[0.85] text-[var(--text)]">
+                    CADENX<br><span class="music-text text-3xl sm:text-6xl md:text-[7rem]">MUSIC</span>
+                </h1>
+                <p class="text-[var(--text-muted)] text-[10px] md:text-xl max-w-xl font-light leading-relaxed uppercase tracking-widest">
+                    A high-fidelity modular ecosystem for the modern music creator. 
+                </p>
+            </div>
+            <div class="flex flex-row items-center gap-4 md:gap-6 w-full md:w-auto">
+                <div class="flex items-center space-x-3 md:space-x-6 p-2 md:p-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl md:rounded-[32px] glass flex-1 md:flex-none" id="user-header-card">
+                    <div class="relative">
+                        <div id="user-avatar-placeholder" class="w-8 h-8 md:w-14 md:h-14 rounded-lg md:rounded-2xl bg-accent-soft flex items-center justify-center font-bold text-xs md:text-lg shadow-sm text-academy">EE</div>
+                        <img id="user-avatar-img" class="w-8 h-8 md:w-14 md:h-14 rounded-lg md:rounded-2xl border border-white shadow-sm hidden object-cover" />
+                        <div class="absolute -bottom-0.5 -right-0.5 w-2 h-2 md:w-4 md:h-4 bg-academy border-2 border-[var(--card)] rounded-full animate-pulse"></div>
+                    </div>
+                    <div class="pr-1 md:pr-4">
+                        <div class="flex items-center space-x-2">
+                            <p id="user-display-name" class="text-[9px] md:text-sm font-bold tracking-tight text-[var(--text)] uppercase">ELITE EBOOKS</p>
+                            <div class="w-1 h-1 md:w-1.5 md:h-1.5 bg-academy rounded-full"></div>
+                        </div>
+                        <p id="user-status-text" class="text-[6px] md:text-[10px] text-[var(--text-muted)] mono uppercase tracking-widest mt-0.5">Producer Mode // Online</p>
+                    </div>
+                    <button onclick="os.handleLogout()" class="flex items-center space-x-2 px-4 py-2 md:px-6 md:py-4 rounded-xl md:rounded-2xl bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/20 transition-all group shadow-sm" title="Switch Account">
+                        <i data-lucide="log-out" class="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 transition-transform"></i>
+                        <span class="text-[8px] md:text-[10px] font-bold uppercase tracking-widest hidden sm:block">Switch Account</span>
+                    </button>
+                </div>
+                <div class="flex flex-col items-end text-right mono">
+                    <p id="os-clock" class="text-sm md:text-xl font-bold tracking-tighter music-text">00:00:00</p>
+                    <p class="text-[5px] md:text-[8px] text-[var(--text-muted)] uppercase tracking-widest mt-0.5">System Time // UTC</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- App Grid -->
+        <div id="app-grid" class="max-w-7xl mx-auto w-full app-grid animate-fade-in" style="animation-delay: 0.2s">
+            <!-- Apps will be injected here -->
+        </div>
+
+        <!-- App View Container (Hidden by default) -->
+        <div id="view-container" class="max-w-6xl mx-auto w-full view-hidden">
+            <!-- App content will be injected here -->
+        </div>
+
+        <!-- Notifications -->
+    <div id="notification-container" class="fixed top-10 right-10 z-[100] space-y-4 pointer-events-none"></div>
+
+    <!-- Quiz Portal -->
+        <div id="quiz-portal" class="fixed inset-0 z-[100] hidden items-center justify-center p-3 md:p-12">
+            <div class="absolute inset-0 bg-[var(--bg)] opacity-90 backdrop-blur-3xl"></div>
+            <div id="quiz-content" class="relative w-full max-w-6xl bg-[var(--card)] border border-[var(--border)] rounded-[32px] md:rounded-[64px] p-5 md:p-16 glass shadow-[0_20px_100px_rgba(14,165,233,0.2)] overflow-y-auto max-h-[90vh] animate-modal-in">
+                <!-- Quiz content injected here -->
+            </div>
+        </div>
+
+        <!-- Music Dock -->
+        <div id="os-dock" class="os-dock">
+            <!-- Dock items will be injected here -->
+        </div>
+
+        <!-- OS Footer -->
+        <footer class="mt-auto pt-20 border-t border-[var(--border)] flex flex-col md:flex-row justify-between items-center gap-6 text-[var(--text-muted)] text-[10px] mono uppercase tracking-[0.3em] animate-fade-in" style="animation-delay: 0.4s">
+            <div class="flex items-center space-x-4">
+                <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                <p>© 2026 CADENX MUSIC ECOSYSTEM // V2.4.0</p>
+            </div>
+            <div class="flex space-x-10">
+                <a href="#" class="hover:text-[var(--accent)] transition-colors">Privacy</a>
+                <a href="#" class="hover:text-[var(--accent)] transition-colors">Terms</a>
+                <a href="#" class="hover:text-[var(--accent)] transition-colors">Support</a>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="/src/os-core.js"></script>
+</body>
+</html>
